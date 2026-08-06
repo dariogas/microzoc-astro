@@ -1,11 +1,132 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+﻿---
+import "../styles/global.css";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
----
+const soluciones = [
+  {
+    title: "Zócalos Radiantes",
+    desc: "La alternativa estética al piso radiante y radiadores tradicionales. Distribuye el calor de forma homogénea por convección sin ocupar espacio en las paredes.",
+    bgImage: "/zoc.jpg"
+  },
+  {
+    title: "Canaletas de Piso",
+    desc: "Sistemas térmicos empotrados diseñados especialmente para grandes ventanales. Evitan la condensación y la pérdida de calor de forma 100% invisible.",
+    bgImage: "/canaleta-muestra.jpg"
+  },
+  {
+    title: "Eficiencia y Confort",
+    desc: "Ingeniería argentina que optimiza el consumo energético. Climatización silenciosa y agradable, ideal para proyectos residenciales de vanguardia.",
+    bgImage: "https://unsplash.com"
+  }
+];
 
-<Layout>
-	<Welcome />
-</Layout>
+const galeria = [
+  { url: "/living.jpg", caption: "Instalación en Living Moderno" },
+  { url: "https://unsplash.com", caption: "Zócalo integrado en Dormitorio Principal" },
+  { url: "/canaleta2.jpg", caption: "Canaleta técnica frente a ventanal de aluminio" },
+  { url: "https://unsplash.com", caption: "Terminación estética imperceptible" }
+];
+---
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Microzoc | Calefacción por Zócalo Radiante y Canaletas</title>
+		<meta name="description" content="Sistemas de calefacción por zócalos eficientes y silenciosos en Argentina." />
+		<link rel="preconnect" href="https://googleapis.com">
+		<link rel="preconnect" href="https://gstatic.com" crossorigin>
+		<link href="https://googleapis.com/css2?family=Inter:wght=300;400;600;700&display=swap" rel="stylesheet">
+	</head>
+	<body class="bg-gray-50 text-gray-900 font-sans antialiased selection:bg-red-500 selection:text-white">
+		<main class="min-h-screen bg-linear-to-b from-gray-100 to-white flex flex-col justify-between">
+			
+			<header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-gray-200 py-5 shadow-sm">
+				<div class="max-w-5xl mx-auto px-4 flex justify-between items-center">
+					<span class="text-xl font-bold tracking-tight text-gray-950">MICRO<span class="text-red-600">ZOC</span></span>
+					<span class="text-xs font-semibold bg-red-50 text-red-600 px-3 py-1 rounded-full uppercase tracking-wider">Industria Argentina</span>
+				</div>
+			</header>
+
+			<section class="max-w-4xl mx-auto px-4 py-20 text-center space-y-6 flex-1 flex flex-col justify-center">
+				<span class="inline-block text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3 py-1 rounded-full w-max mx-auto">Tecnología Técnica</span>
+				<h1 class="text-4xl sm:text-5xl font-bold text-gray-950 tracking-tight leading-tight">
+					La calidez ideal para tu hogar, <span class="text-red-600">sin romper el diseño.</span>
+				</h1>
+				<p class="text-gray-600 text-lg max-w-2xl mx-auto">
+					Climatización de ambientes eficiente, silenciosa y 100% integrada a la arquitectura moderna. Dejanos tus medidas y armamos tu presupuesto.
+				</p>
+				<div class="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+					<a href="#contacto" class="bg-red-600 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-red-700 shadow-md transition-all text-center">Consultar Presupuesto</a>
+					<a href="#soluciones" class="bg-white border border-gray-300 text-gray-700 font-semibold px-8 py-3.5 rounded-xl hover:bg-gray-50 transition-all text-center">Ver Soluciones</a>
+				</div>
+			</section>
+
+			<section id="soluciones" class="max-w-5xl mx-auto w-full px-4 py-16 scroll-mt-24 space-y-8">
+				<div class="text-center space-y-2">
+					<h2 class="text-3xl font-bold text-gray-950 tracking-tight">Nuestras Soluciones</h2>
+					<p class="text-gray-600 text-sm max-w-md mx-auto">Ingeniería aplicada al diseño de interiores y la eficiencia térmica.</p>
+				</div>
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+					{soluciones.map((sec) => (
+						<div 
+							class="relative overflow-hidden h-[340px] rounded-3xl border border-gray-200/50 shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-end p-6 bg-cover bg-center"
+							style={{ backgroundImage: 'url(' + sec.bgImage + ')' }}
+						>
+							<div class="absolute inset-0 bg-linear-to-t from-gray-950 via-gray-950/40 to-transparent group-hover:from-gray-950 group-hover:via-gray-950/60 transition-all duration-300"></div>
+							
+							<div class="relative z-10 space-y-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+								<h3 class="text-xl font-bold text-white tracking-tight">{sec.title}</h3>
+								<p class="text-gray-300 text-xs leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300">{sec.desc}</p>
+							</div>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section id="galeria" class="max-w-5xl mx-auto w-full px-4 py-16 space-y-8 bg-gray-100/50 rounded-3xl border border-gray-200/40">
+				<div class="text-center space-y-2">
+					<h2 class="text-3xl font-bold text-gray-950 tracking-tight">Obras Realizadas</h2>
+					<p class="text-gray-600 text-sm max-w-md mx-auto">Galería de proyectos con sistemas Microzoc instalados en obra.</p>
+				</div>
+				<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+					{galeria.map((img) => (
+						<div class="group relative aspect-square overflow-hidden rounded-2xl bg-gray-200 shadow-sm border border-gray-300/30">
+							<img 
+								src={img.url} 
+								alt={img.caption} 
+								class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+								loading="lazy"
+							/>
+							<div class="absolute inset-0 bg-gray-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
+								<p class="text-white text-xs font-medium tracking-wide">{img.caption}</p>
+							</div>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section id="contacto" class="max-w-2xl mx-auto w-full px-4 pb-20 pt-16 scroll-mt-24">
+				<div class="bg-gray-950 p-6 sm:p-10 rounded-3xl text-white shadow-xl space-y-6 border border-gray-800">
+					<h2 class="text-2xl font-bold text-center tracking-tight">Solicitar Cotización Técnica</h2>
+					<form class="space-y-3 text-gray-900">
+						<input type="text" placeholder="Tu Nombre" required class="w-full bg-white px-4 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-red-500" />
+						<input type="email" placeholder="Tu Email" required class="w-full bg-white px-4 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-red-500" />
+						<textarea placeholder="Detalles de la obra o cantidad de metros..." rows="3" required class="w-full bg-white px-4 py-3.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-red-500"></textarea>
+						<button type="submit" class="w-full bg-red-600 text-white font-semibold py-4 rounded-xl hover:bg-red-700 shadow-md transition-all">Enviar Mensaje</button>
+					</form>
+				</div>
+			</section>
+		</main>
+
+		<a 
+			href="https://wa.me." 
+			target="_blank" 
+			rel="noopener noreferrer"
+			class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:bg-[#20ba5a] transition-all duration-300 hover:scale-110 flex items-center justify-center"
+			aria-label="Contacto directo por WhatsApp"
+		>
+			<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+				<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.66.986 3.288 1.479 4.884 1.479 5.429 0 9.847-4.387 9.849-9.786.001-2.615-1.013-5.074-2.855-6.918C16.637 2.083 14.181.826 11.6.825c-5.434 0-9.852 4.388-9.855 9.789-.001 1.702.469 3.3 1.36 4.647L2.1 19.93l4.547-1.192z"/>
+			</svg>
+		</a>
+	</body>
+</html>
